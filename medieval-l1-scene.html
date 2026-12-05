@@ -423,15 +423,15 @@
     }
     function createMyL1Youngman3D() {
       const charGroup = new THREE.Group();
-      const pantsMat = createStylized3DMaterial({ color: 0x384a6b, roughness: 0.6 });
+      const pantsMat = createStylized3DMaterial({ color: 0x2c3e63, roughness: 0.6 });
       const shoeMat = createStylized3DMaterial({ color: 0x3a2620, roughness: 0.5 });
       const shirtMat = createStylized3DMaterial({ color: 0xf7ecd2, roughness: 0.6 });
-      const vestMat = createStylized3DMaterial({ color: 0xf2b234, roughness: 0.55 });
+      const vestMat = createStylized3DMaterial({ color: 0xdd920c, roughness: 0.55 });
       const headMat = createStylized3DMaterial({ color: 0xfdf9f6, roughness: 0.36 });
-      const hairMat = createStylized3DMaterial({ color: 0x17120e, roughness: 0.5 });
-      const hatMat = createStylized3DMaterial({ color: 0xe8c878, roughness: 0.62 });
-      const hatBandMat = createStylized3DMaterial({ color: 0xd0532f, roughness: 0.55 });
-      const bowtieMat = createStylized3DMaterial({ color: 0x1f7a78, roughness: 0.5 });
+      const hairMat = createStylized3DMaterial({ color: 0x0a0807, roughness: 0.5 });
+      const hatMat = createStylized3DMaterial({ color: 0xdfa83e, roughness: 0.62 });
+      const hatBandMat = createStylized3DMaterial({ color: 0xba3a17, roughness: 0.55 });
+      const bowtieMat = createStylized3DMaterial({ color: 0x0d6e68, roughness: 0.5 });
       const beltMat = createStylized3DMaterial({ color: 0x593220, roughness: 0.52 });
 
       // Navy pants legs (same tube-limb logic) + brown shoe caps at the feet
@@ -481,16 +481,16 @@
       headSphere.scale.set(1.03, 0.97, 0.98); headSphere.castShadow = true; headSphere.receiveShadow = true;
       headGroup.add(headSphere);
       // Black slick hair cap, shifted right so the SIDE PARTING reads on his left
-      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(headRadius * 1.03, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.44), hairMat);
+      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(headRadius * 1.03, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.52), hairMat);
       hairCap.scale.set(1.03, 0.97, 0.99); hairCap.position.x = 0.035; hairCap.rotation.set(-0.20, 0.10, 0.10);
       hairCap.castShadow = true; headGroup.add(hairCap);
       // Swept fringe lock across the forehead (slicked sweep)
       const fringe = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), hairMat);
-      fringe.scale.set(1.55, 0.42, 0.75); fringe.position.set(0.06, 0.315, 0.26); fringe.rotation.z = -0.14;
+      fringe.scale.set(1.7, 0.42, 0.75); fringe.position.set(0.06, 0.26, 0.30); fringe.rotation.z = -0.14;
       headGroup.add(fringe);
       // Boater hat ABOVE the hair (never hiding the face): flat crown + wide brim + red band, tilt -0.2
       const hatGroup = new THREE.Group();
-      hatGroup.position.set(0.03, 0.415, 0.0); hatGroup.rotation.z = -0.20; hatGroup.rotation.x = -0.06;
+      hatGroup.position.set(0.03, 0.36, 0.0); hatGroup.rotation.z = -0.20; hatGroup.rotation.x = -0.06;
       const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.47, 0.47, 0.022, 36), hatMat);
       brim.castShadow = true; hatGroup.add(brim);
       const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.265, 0.275, 0.13, 28), hatMat);
@@ -691,7 +691,7 @@
       const mainChar = createMainCharacter3D();
       mainChar.position.set(0.04, 0.0, 1.48); mainChar.rotation.y = -0.05; scene.add(mainChar);
       const leftChar = createLeftCharacter3D();
-      leftChar.position.set(-0.74, 0.0, 0.18); leftChar.rotation.y = 0.12; scene.add(leftChar);
+      leftChar.position.set(-1.08, 0.0, 0.18); leftChar.rotation.y = 0.12; scene.add(leftChar);
       const rightChar = createRightCharacter3D();
       rightChar.position.set(1.22, 0.0, 0.56); rightChar.rotation.y = -0.18; scene.add(rightChar);
       const greenGuard = createBackgroundGuard3D(0x4d6b3c, false);
@@ -700,9 +700,11 @@
       farGuard1.scale.setScalar(0.84); farGuard1.position.set(0.86, 0.0, -1.65); scene.add(farGuard1);
       const farGuard2 = createBackgroundGuard3D(0xe2e8f0, true);
       farGuard2.scale.setScalar(0.84); farGuard2.position.set(1.24, 0.0, -1.75); scene.add(farGuard2);
-      // NEW — MY L1 YOUNGMAN: front-centre hero, slightly larger so he reads first
+      // NEW — MY L1 YOUNGMAN: front hero, left of centre so the main character
+      // stays visible beside him; pulled back (z 2.02) so his FULL body, legs
+      // and shoes read in frame (v1 at z 2.72 cropped his lower body).
       const myChar = createMyL1Youngman3D();
-      myChar.position.set(0.02, 0.0, 2.72); myChar.rotation.y = -0.04; myChar.scale.setScalar(1.12);
+      myChar.position.set(-0.55, 0.0, 2.02); myChar.rotation.y = 0.06; myChar.scale.setScalar(0.98);
       scene.add(myChar);
     }
 
