@@ -51,7 +51,7 @@
     let windEnabled = true;
     const clock = new THREE.Clock();
     const DEFAULT_CAM_POS = new THREE.Vector3(-0.10, 2.70, 6.90);
-    const DEFAULT_CAM_TARGET = new THREE.Vector3(0.0, 1.78, 0.10);
+    const DEFAULT_CAM_TARGET = new THREE.Vector3(0.0, 1.95, 0.10);
     function showToast(message) {
       const toast = document.getElementById('toastBox');
       toast.textContent = message;
@@ -731,7 +731,7 @@
       const woodMat = new THREE.MeshStandardMaterial({ map: createWoodTexture(), roughness: 0.88 });
       const wallMat = createStylized3DMaterial({ color: 0xb59a6d, roughness: 0.9 });
       const roofMat = createStylized3DMaterial({ color: 0x7a4a26, roughness: 0.85 });
-      [[-2.7, -1.5, 0.35], [2.8, -1.9, -0.3]].forEach(([hx, hz, ry]) => {
+      [[-2.35, -1.25, 0.35], [2.45, -1.55, -0.3]].forEach(([hx, hz, ry]) => {
         const hut = new THREE.Group(); hut.position.set(hx, 0, hz); hut.rotation.y = ry;
         const walls = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.25, 1.4), wallMat);
         walls.position.y = 0.625; walls.castShadow = true; walls.receiveShadow = true; hut.add(walls);
@@ -743,15 +743,15 @@
       });
       // One tree
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 1.5, 10), roofMat);
-      trunk.position.set(2.1, 0.75, -0.5); trunk.castShadow = true; scene.add(trunk);
+      trunk.position.set(1.95, 0.75, -0.45); trunk.castShadow = true; scene.add(trunk);
       const leafMat = createStylized3DMaterial({ color: 0x3f7031, roughness: 0.8 });
       [[2.1, 1.95, -0.5, 0.62], [1.75, 1.65, -0.35, 0.42], [2.45, 1.7, -0.65, 0.45]].forEach(([lx, ly, lz, lr]) => {
         const blob = new THREE.Mesh(new THREE.SphereGeometry(lr, 18, 14), leafMat);
         blob.position.set(lx, ly, lz); blob.castShadow = true; scene.add(blob);
       });
       // STORM CLOUDS gathering above (dark grey clustered spheres) + one far white cloud
-      const stormMat = new THREE.MeshStandardMaterial({ color: 0x59616e, roughness: 1.0 });
-      const stormMat2 = new THREE.MeshStandardMaterial({ color: 0x454c59, roughness: 1.0 });
+      const stormMat = new THREE.MeshStandardMaterial({ color: 0x333a46, roughness: 1.0 });
+      const stormMat2 = new THREE.MeshStandardMaterial({ color: 0x272e3a, roughness: 1.0 });
       function cloud(cx, cy, cz, mat, spread, baseR) {
         const g = new THREE.Group();
         for (let i = 0; i < 7; i++) {
@@ -762,11 +762,11 @@
         }
         scene.add(g);
       }
-      cloud(-1.5, 5.6, -3.2, stormMat, 2.6, 0.85);
-      cloud(1.6, 6.1, -3.8, stormMat2, 2.8, 0.95);
-      cloud(0.1, 6.6, -4.6, stormMat, 3.4, 1.0);
+      cloud(-1.5, 4.7, -2.6, stormMat, 2.6, 0.85);
+      cloud(1.6, 5.1, -3.0, stormMat2, 2.8, 0.95);
+      cloud(0.1, 5.5, -3.6, stormMat, 3.4, 1.0);
       const whiteMat = new THREE.MeshStandardMaterial({ color: 0xdfe6ec, roughness: 1.0 });
-      cloud(-3.4, 6.4, -5.2, whiteMat, 1.8, 0.6);
+      cloud(-3.4, 5.4, -4.2, whiteMat, 1.8, 0.6);
     }
     function init() {
       const container = document.getElementById('canvasContainer');
